@@ -3,9 +3,9 @@
 
 #include <QMainWindow>
 #include <QStackedWidget>
-#include <QSet>
 #include "datamanager.h"
 #include "loginpage.h"
+#include "sga.h"
 
 class MainWindow : public QMainWindow
 {
@@ -18,21 +18,16 @@ private:
     DataManager data;
     QStackedWidget *stack;
 
-    // PAGES
-    QWidget *home;
-    QWidget *events;
-    QWidget *clubs;
-    QWidget *sga;
-    QWidget *announcements;
+    QWidget   *home;
+    QWidget   *events;
+    QWidget   *clubs;
+    SGA       *sgaPage;
+    QWidget   *announcements;
     LoginPage *loginPage;
-
-    // FIX: now properly declared
-    QSet<QString> joinedClubs;
 
     QWidget* createHome();
     QWidget* createEvents();
     QWidget* createClubs();
-    QWidget* createSGA();
     QWidget* createAnnouncements();
 
     void applyStyle();

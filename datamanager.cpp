@@ -38,13 +38,13 @@ void DataManager::loadData()
 
         // SGA MEMBERS (ALL INCLUDED)
         sgaMembers = {
-            {"Abdul Hmaid Razaku", "President"},
-            {"Nthabiseng Masinga", "Vice President"},
-            {"Sabbir Rahman", "Treasurer"},
-            {"Michael Horowitz", "Secretary"},
-            {"Juan Puerta", "Senator"},
-            {"Kayla Burnette", "Senator"},
-            {"Daliath Mansourou Alabi", "Senator"}
+            {"Abdul Hmaid Razaku",      "President",    "arazaku@stu.bmcc.cuny.edu"},
+            {"Nthabiseng Masinga",      "Vice President","nmasinga@stu.bmcc.cuny.edu"},
+            {"Sabbir Rahman",           "Treasurer",    "srahman@stu.bmcc.cuny.edu"},
+            {"Michael Horowitz",        "Secretary",    "mhorowitz@stu.bmcc.cuny.edu"},
+            {"Juan Puerta",             "Senator",      "jpuerta@stu.bmcc.cuny.edu"},
+            {"Kayla Burnette",          "Senator",      "kburnette@stu.bmcc.cuny.edu"},
+            {"Daliath Mansourou Alabi", "Senator",      "dalabi@stu.bmcc.cuny.edu"}
         };
 
         // ANNOUNCEMENTS (RE-ADDED)
@@ -64,5 +64,30 @@ void DataManager::loadData()
     catch (std::exception &e)
     {
         qDebug() << "Error loading data:" << e.what();
+    }
+}
+
+void DataManager::saveLogToFile()
+{
+    try
+    {
+        QFile file("log.txt");
+        if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+            throw std::runtime_error("Cannot open log.txt for writing");
+
+        QTextStream out(&file);
+        out << "=== Joined Clubs ===\n";
+        for (const QString &club : joinedClubs)
+            out << club << "\n";
+
+        out << "=== RSVP'd Events ===\n";
+        for (const QString &event : rsvpdEvents)
+            out << event << "\n";
+
+        file.close();
+    }
+    catch (std::exception &e)
+    {
+        qDebug() << "Error saving log:" << e.what();
     }
 }

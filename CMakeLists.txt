@@ -19,6 +19,7 @@ qt_add_executable(PantherConnect
     datamanager.h
     models.h
     sga.h
+    sga.cpp
     events
 )
 

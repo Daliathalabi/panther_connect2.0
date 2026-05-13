@@ -4,6 +4,7 @@
 #include "models.h"
 #include <vector>
 #include <QString>
+#include <QSet>
 
 class DataManager
 {
@@ -14,6 +15,9 @@ public:
     std::vector<Announcement> announcements;
 
     QString constitution;
+
+    QSet<QString> rsvpdEvents;
+    QSet<QString> joinedClubs;
 
     DataManager();
     void loadData();

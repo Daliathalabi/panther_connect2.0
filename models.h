@@ -17,6 +17,7 @@ struct Club {
 struct SGAMember {
     QString name;
     QString role;
+    QString email;
 };
 
 struct Announcement {
